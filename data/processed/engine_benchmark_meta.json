@@ -1,0 +1,21 @@
+{
+  "timestamp": "20261216_135154",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "cpu_count": 12,
+  "python": "3.12.0",
+  "numpy": "2.5.5",
+  "compiler": "C:\\Users\\murar\\Desktop\\C-DAC_Project\\tools\\w64devkit\\bin\\g++.exe",
+  "max_threads": 12,
+  "synthetic": {
+    "n": 20000,
+    "dim": 64,
+    "repeats": 5
+  },
+  "end_to_end": {
+    "n": 2000,
+    "dim": 64,
+    "top_k": 10,
+    "repeats": 2
+  }
+}

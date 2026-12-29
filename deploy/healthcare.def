@@ -1,0 +1,33 @@
+Bootstrap: docker
+From: python:3.12-slim
+
+%files
+    requirements.txt /app/requirements.txt
+    backend /app/backend
+    recommendation_engine /app/recommendation_engine
+    hpc /app/hpc
+    data/processed /app/data/processed
+    deploy/entrypoint.sh /usr/local/bin/entrypoint.sh
+
+%post
+    # Never bake a local developer secret into the shared image.
+    rm -f /app/backend/.env
+    apt-get update
+    apt-get install -y --no-install-recommends tesseract-ocr libgl1 libglib2.0-0
+    rm -rf /var/lib/apt/lists/*
+    python -m pip install --upgrade pip
+    python -m pip install -r /app/requirements.txt
+    # CUDA-enabled PyTorch for the GPU backend. Change the wheel index if the
+    # cluster driver requires a different CUDA build (for example cu118/cu124).
+    python -m pip install torch --index-url https://download.pytorch.org/whl/cu121
+    mkdir -p /app/data/uploads /app/data/reports
+    chmod +x /usr/local/bin/entrypoint.sh
+
+%environment
+    export PYTHONPATH=/app/backend:/app
+    export ENVIRONMENT=production
+    export PYTHONUNBUFFERED=1
+
+%runscript
+    cd /app/backend
+    exec /usr/local/bin/entrypoint.sh uvicorn app.main:app --host 0.0.0.0 --port 8000

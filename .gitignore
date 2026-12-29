@@ -1,0 +1,37 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment / secrets
+.env
+backend/.env
+
+# Databases and uploads
+data/*.db
+data/uploads/
+*.sqlite
+*.sqlite3
+
+# Toolchains / build artifacts
+tools/
+recommendation_engine/cpp/build/
+*.exe
+*.o
+*.obj
+
+
+# HPC / Apptainer artifacts
+*.sif
+healthcare-api-*.out
+healthcare-api-*.err
+data/processed/gpu_benchmark_quick*
+
+# OS
+Thumbs.db
+.DS_Store
+

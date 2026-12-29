@@ -1,0 +1,19 @@
+{
+  "timestamp": "20261216_135742",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "python": "3.12.0",
+  "numpy": "2.5.5",
+  "torch": null,
+  "cuda_available": false,
+  "cuda_version": null,
+  "gpu_name": null,
+  "dataset": {
+    "n": 100000,
+    "dim": 128,
+    "top_k": 10,
+    "repeats": 5,
+    "seed": 42
+  },
+  "method": "Normalized matrix @ query; stable top-k. CPU time includes score plus top-k. CUDA time includes H2D transfer, score, top-k and D2H."
+}

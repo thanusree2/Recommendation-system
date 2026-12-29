@@ -1,0 +1,4 @@
+device,dtype,n,dim,top_k,h2d_ms,score_ms,topk_ms,d2h_ms,total_ms,speedup_vs_cpu_f64,topk_match,topk_overlap,max_abs_score_diff,mean_abs_score_diff,notes
+cpu,float64,20000,64,10,,,,,2.7855001389980316,1.0,True,10/10,0.0,0.0,CPU float64 reference
+cpu,float32,20000,64,10,,,,,3.0943993479013443,0.9001747434076951,True,10/10,4.9630484139084885e-08,7.66228053986971e-09,"CPU float32 precision proxy, not a GPU measurement"
+cuda,unavailable,20000,64,10,,,,,,,,,,,PyTorch is not installed
