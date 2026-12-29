@@ -15,8 +15,8 @@ Legend: `Not started` | `In progress` | `Blocked` | `Completed and tested`
 | 3B | Scrapers, OCR, AI/RAG, healthcare recs, trackers/history | **Completed and tested** |
 | 4 | Integrate engine with FastAPI + backend API tests | **Completed and tested** |
 | 4c | Demo directory, report insights, demo booking flow | **Completed and tested** |
-| 5 | Frontend | Not started |
-| 6 | Frontend-backend integration + E2E | Not started |
+| 5 | Frontend | **Completed and tested** (static Aarogya Marg site at `/ui/`) |
+| 6 | Frontend-backend integration + E2E | In progress (API-backed UI implemented; manual browser smoke and automated coverage in progress) |
 | 7 | Param Rudra/SLURM + deployment + final documentation | In progress (GPU harness, deployment assets, and SLURM template added; no cluster run) |
 
 ## Phase 0 evidence
@@ -235,9 +235,10 @@ Legend: `Not started` | `In progress` | `Blocked` | `Completed and tested`
   check live availability, confirm bookings, or contact providers. Real data is
   deferred until the user confirms requirements with their mentor.
 - `pytest-cov` is not installed, so no coverage percentage is reported.
-- No frontend is included; use Swagger or the REST API directly. Frontend work
-  (Phases 5-6) is not started. HPC deployment (Phase 7) has harness,
-  templates, and container assets but no Param Rudra execution yet.
+- The website is a static vanilla HTML/CSS/JS demo in `frontend/`, served by
+  FastAPI at `/ui/`. It needs no Node build step and talks to the same-origin
+  API. HPC deployment (Phase 7) has harness, templates, and container assets
+  but no Param Rudra execution yet.
 
 
 

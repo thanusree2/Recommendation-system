@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c2d24">
+  <meta name="description" content="Aarogya Marg is a demo hospital and doctor navigator for Pune. Describe your concern and find relevant places, people, and learning resources.">
+  <title>Aarogya Marg — Find the right door</title>
+  <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/ui/styles.css">
+  <script src="/ui/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M5 3v6a4 4 0 0 0 8 0V3"/><path d="M9 13v2a5 5 0 0 0 10 0v-1"/><circle cx="19" cy="12" r="2"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-5h6v5M12 8v4M10 10h4"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 5.5v16M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3-7Z"/><path d="m11 14 10-11"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19Z"/><path d="M12 9v5M12 17.5v.2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="shell header__inner">
+      <a class="brand" href="#top" aria-label="Aarogya Marg home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44">
+            <rect width="44" height="44" rx="13" fill="#1d4a3a"/>
+            <path d="M22 10v24M10 22h24" stroke="#f7fbf8" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="33" cy="11" r="5.5" fill="#f0a32e" stroke="#0c2d24" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>Aarogya Marg</strong>
+          <small>Pune care navigator</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#find">Find care</a>
+        <a href="#directory">Directory</a>
+        <a href="#assistant">Assistant</a>
+      </nav>
+
+      <div class="header__actions">
+        <span class="api-state" id="api-state" data-state="connecting" title="Backend connection status">
+          <span class="api-state__dot" aria-hidden="true"></span>
+          <span id="api-state-text">Connecting</span>
+        </span>
+        <button class="ghost-button" id="visits-button" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+          <span class="visits-button__label">Visit list</span>
+          <span class="count-pill" id="visit-count">0</span>
+        </button>
+        <button class="button button--small" id="account-button" type="button">Sign in</button>
+        <button class="text-button" id="signout-button" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="find" aria-labelledby="hero-title">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span> Pune demo care map <span class="eyebrow__sep" aria-hidden="true">/</span> synthetic directory</p>
+          <h1 id="hero-title">Find the right <em>door.</em></h1>
+          <p class="hero__lede">Tell us what is going on in plain language. We will point you to the most relevant hospitals, doctors, and things to read or watch first.</p>
+
+          <form class="search-card" id="search-form" novalidate>
+            <div class="search-card__head">
+              <label for="query-input">What brings you here?</label>
+              <span class="search-card__meta">Demo search</span>
+            </div>
+            <div class="search-card__row">
+              <span class="search-card__icon" aria-hidden="true">
+                <svg class="icon"><use href="#i-search"></use></svg>
+              </span>
+              <input id="query-input" name="query" type="text" maxlength="2000" autocomplete="off" placeholder="e.g. high blood pressure, asthma, diabetes review" aria-describedby="search-hint">
+              <button class="button search-card__submit" id="search-submit" type="submit">
+                <span>Find my care</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </button>
+            </div>
+          </form>
+          <p class="search-hint" id="search-hint" aria-live="polite">Results are ranked educational and directory matches, not a diagnosis.</p>
+
+          <div class="quick-queries" aria-label="Example searches">
+            <span class="quick-queries__label">Try</span>
+            <button type="button" class="chip" data-query="high blood pressure and heart healthy diet">Blood pressure</button>
+            <button type="button" class="chip" data-query="managing type 2 diabetes and blood sugar">Blood sugar</button>
+            <button type="button" class="chip" data-query="asthma action plan and breathing">Breathing</button>
+            <button type="button" class="chip" data-query="healthy eating and low sodium cooking">Healthy eating</button>
+          </div>
+        </div>
+
+        <aside class="care-board" aria-label="Live care board">
+          <div class="care-board__top">
+            <span class="mono-label">Live care board</span>
+            <span class="care-board__signal" aria-hidden="true"></span>
+          </div>
+
+          <div class="compass" aria-hidden="true">
+            <span class="compass__word compass__word--top">care</span>
+            <span class="compass__word compass__word--right">close</span>
+            <span class="compass__word compass__word--bottom">to you</span>
+            <span class="compass__word compass__word--left">search</span>
+            <svg viewBox="0 0 260 260" class="compass__svg">
+              <circle cx="130" cy="130" r="110" class="compass__ring"/>
+              <circle cx="130" cy="130" r="78" class="compass__ring compass__ring--dashed"/>
+              <path d="M130 14v30M130 216v30M14 130h30M216 130h30" class="compass__ticks"/>
+              <path d="M130 54 155 143 130 129 105 143Z" class="compass__needle"/>
+              <path d="M130 206 118 165 130 173 142 165Z" class="compass__needle compass__needle--back"/>
+              <circle cx="130" cy="130" r="9" class="compass__hub"/>
+              <circle cx="130" cy="130" r="3" class="compass__hub-dot"/>
+            </svg>
+          </div>
+
+          <div class="care-board__stats">
+            <div class="board-stat"><span class="board-stat__value" id="stat-hospitals">—</span><span class="board-stat__label">hospitals</span></div>
+            <div class="board-stat"><span class="board-stat__value" id="stat-doctors">—</span><span class="board-stat__label">doctors</span></div>
+            <div class="board-stat"><span class="board-stat__value" id="stat-cpu">—</span><span class="board-stat__label">CPU latency</span></div>
+          </div>
+          <p class="care-board__note" id="board-note">Loading the directory and measured benchmark…</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="process-strip" aria-label="How Aarogya Marg works">
+      <div class="shell process-strip__inner">
+        <div class="process-step">
+          <span class="process-step__index">01</span>
+          <div><h2>Describe the concern</h2><p>Use everyday words. No medical codes required.</p></div>
+        </div>
+        <div class="process-step">
+          <span class="process-step__index">02</span>
+          <div><h2>Compare the matches</h2><p>See places, doctors, videos, and reading in one short list.</p></div>
+        </div>
+        <div class="process-step">
+          <span class="process-step__index">03</span>
+          <div><h2>Build a visit list</h2><p>Save useful doctors and hospitals to your account.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section matches" id="matches" aria-labelledby="matches-title" hidden>
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span> Care matches</p>
+            <h2 id="matches-title">Start here.</h2>
+          </div>
+          <div class="compare-badges" id="compare-badges" aria-label="Search runtime"></div>
+        </div>
+        <p class="section-lede" id="matches-summary" aria-live="polite"></p>
+        <div class="matches-groups" id="matches-groups"></div>
+        <p class="disclaimer" id="matches-disclaimer"></p>
+      </div>
+    </section>
+
+    <section class="section section--tint directory" id="directory" aria-labelledby="directory-title">
+      <div class="shell">
+        <div class="section-heading section-heading--directory">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span> The directory</p>
+            <h2 id="directory-title">Every place and person.</h2>
+          </div>
+          <p class="section-heading__aside" id="directory-summary">Loading the demo network…</p>
+        </div>
+
+        <div class="directory-toolbar">
+          <label class="filter-field" for="directory-search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="directory-search" type="search" placeholder="Filter by name, specialty, or city" autocomplete="off">
+          </label>
+          <div class="segmented" id="directory-tabs" role="tablist" aria-label="Filter directory">
+            <button type="button" class="segmented__button is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button type="button" class="segmented__button" role="tab" aria-selected="false" data-filter="hospital">Hospitals</button>
+            <button type="button" class="segmented__button" role="tab" aria-selected="false" data-filter="doctor">Doctors</button>
+          </div>
+        </div>
+
+        <div class="directory-grid" id="directory-grid" aria-live="polite"></div>
+        <div class="empty-state" id="directory-empty" hidden>
+          <span class="empty-state__mark" aria-hidden="true">?</span>
+          <h3>No places match that filter.</h3>
+          <p>Try a specialty such as Cardiology, a doctor’s name, or clear the filter.</p>
+          <button type="button" class="button button--subtle" id="directory-clear">Clear filter</button>
+        </div>
+        <p class="directory-note">Synthetic demo directory · booking links are placeholders · always confirm details directly with a provider.</p>
+      </div>
+    </section>
+
+    <section class="section assistant-section" id="assistant" aria-labelledby="assistant-title">
+      <div class="shell assistant-grid">
+        <div class="assistant-copy">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__rule" aria-hidden="true"></span> Care assistant</p>
+          <h2 id="assistant-title">Ask a plain-language question.</h2>
+          <p class="assistant-copy__lede">The assistant looks through the same directory and learning library, then answers with sources you can open. It is a guide, not a clinician.</p>
+
+          <div class="prompt-list" aria-label="Suggested assistant prompts">
+            <button type="button" class="prompt" data-prompt="I have high blood pressure. Which specialist should I see, and what should I read first?">
+              <span>Which specialist for high blood pressure?</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </button>
+            <button type="button" class="prompt" data-prompt="My child has asthma. Find a pulmonology doctor and a short video about breathing.">
+              <span>Asthma: doctor and video</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </button>
+            <button type="button" class="prompt" data-prompt="I am trying to lower my cholesterol. Suggest heart-healthy eating resources and a cardiology doctor.">
+              <span>Lower cholesterol, step by step</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </button>
+          </div>
+
+          <p class="assistant-note">Messages and sources are saved to your account. Do not paste reports, ID numbers, or other sensitive records.</p>
+        </div>
+
+        <div class="chat-panel">
+          <div class="chat-panel__head">
+            <div class="chat-panel__identity">
+              <span class="chat-panel__mark" aria-hidden="true"><svg class="icon"><use href="#i-spark"></use></svg></span>
+              <div>
+                <strong>Care assistant</strong>
+                <span id="chat-provider" class="chat-provider">Sign in to begin</span>
+              </div>
+            </div>
+            <button type="button" class="text-button text-button--dark" id="new-chat-button">New chat</button>
+          </div>
+
+          <div class="chat-messages" id="chat-messages" aria-live="polite">
+            <div class="chat-empty" id="chat-empty">
+              <p class="chat-empty__title">A calm first question is enough.</p>
+              <p>Try one of the prompts on the left, or ask about a symptom, specialty, hospital, or health topic.</p>
+            </div>
+          </div>
+
+          <div class="chat-safety" id="chat-safety" hidden role="alert"></div>
+
+          <form class="chat-form" id="chat-form">
+            <label class="sr-only" for="chat-input">Message the care assistant</label>
+            <textarea id="chat-input" rows="1" maxlength="4000" placeholder="Ask about symptoms, specialists, or what to read first…"></textarea>
+            <button class="button chat-form__send" id="chat-send" type="submit">
+              <span>Send</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+            </button>
+          </form>
+          <p class="chat-footnote">Not for emergencies. If you are seriously unwell, contact emergency services now.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="safety-band" aria-labelledby="safety-title">
+      <div class="shell safety-band__inner">
+        <span class="safety-band__mark" aria-hidden="true"><svg class="icon"><use href="#i-alert"></use></svg></span>
+        <div>
+          <h2 id="safety-title">If this is an emergency, do not wait for a website.</h2>
+          <p>Severe chest pain, trouble breathing, sudden weakness, or heavy bleeding needs immediate emergency care. Call your local emergency number or go to the nearest emergency department.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer__grid">
+      <div>
+        <a class="brand brand--footer" href="#top" aria-label="Aarogya Marg home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44">
+              <rect width="44" height="44" rx="13" fill="#f7fbf8"/>
+              <path d="M22 10v24M10 22h24" stroke="#1d4a3a" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="33" cy="11" r="5.5" fill="#f0a32e" stroke="#f7fbf8" stroke-width="2"/>
+            </svg>
+          </span>
+          <span class="brand__text"><strong>Aarogya Marg</strong><small>Find the right door.</small></span>
+        </a>
+        <p class="footer__note">Demo project using synthetic directory and educational content. It does not provide diagnosis, treatment, or live appointment availability.</p>
+      </div>
+      <div class="footer__links">
+        <a href="#find">Find care</a>
+        <a href="#directory">Directory</a>
+        <a href="#assistant">Assistant</a>
+        <a href="/docs" target="_blank" rel="noopener">API docs</a>
+      </div>
+    </div>
+    <div class="shell footer__base">
+      <span>Built for clearer next steps.</span>
+      <span>Backend and directory status are shown in the header.</span>
+    </div>
+  </footer>
+
+  <dialog class="dialog auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <div class="dialog__inner">
+      <button type="button" class="icon-button dialog__close" id="auth-close" aria-label="Close sign in">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span> Your care space</p>
+      <h2 id="auth-title">Sign in to keep your place.</h2>
+      <p class="dialog__lede" id="auth-lede">Search matches, assistant chats, and your visit list are saved to your account.</p>
+
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" data-auth-tab="login">Sign in</button>
+        <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-tab="register">Create account</button>
+      </div>
+
+      <form class="auth-form" id="login-form" novalidate>
+        <label class="form-field">
+          <span>Email</span>
+          <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label class="form-field">
+          <span>Password</span>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+        </label>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="button button--wide" id="login-submit" type="submit">Sign in</button>
+      </form>
+
+      <form class="auth-form" id="register-form" novalidate hidden>
+        <label class="form-field">
+          <span>Name</span>
+          <input id="register-name" name="full_name" type="text" autocomplete="name" maxlength="255" placeholder="How should we address you?">
+        </label>
+        <label class="form-field">
+          <span>Email</span>
+          <input id="register-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label class="form-field">
+          <span>Password</span>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+        </label>
+        <p class="form-error" id="register-error" role="alert" hidden></p>
+        <button class="button button--wide" id="register-submit" type="submit">Create account</button>
+      </form>
+
+      <p class="dialog__footnote">Use a password of at least 8 characters. Demo data is synthetic; do not enter real medical records.</p>
+    </div>
+  </dialog>
+
+  <dialog class="dialog visits-dialog" id="visits-dialog" aria-labelledby="visits-title">
+    <div class="dialog__inner">
+      <button type="button" class="icon-button dialog__close" id="visits-close" aria-label="Close visit list">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span> Private to your account</p>
+      <h2 id="visits-title">Your visit list.</h2>
+      <p class="dialog__lede">Places and doctors you want to remember. This does not book an appointment or contact a provider.</p>
+      <div class="visits-list" id="visits-list"></div>
+      <div class="empty-state empty-state--compact" id="visits-empty" hidden>
+        <span class="empty-state__mark" aria-hidden="true"><svg class="icon"><use href="#i-bookmark"></use></svg></span>
+        <h3>Your list is empty.</h3>
+        <p>Add a hospital or doctor from the directory or your care matches.</p>
+      </div>
+      <p class="form-error" id="visits-error" role="alert" hidden></p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

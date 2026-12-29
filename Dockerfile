@@ -19,6 +19,7 @@ COPY requirements.txt ./requirements.txt
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
 COPY backend ./backend
+COPY frontend ./frontend
 COPY recommendation_engine ./recommendation_engine
 COPY hpc ./hpc
 COPY data/processed ./data/processed

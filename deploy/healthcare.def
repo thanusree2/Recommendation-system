@@ -4,6 +4,7 @@ From: python:3.12-slim
 %files
     requirements.txt /app/requirements.txt
     backend /app/backend
+    frontend /app/frontend
     recommendation_engine /app/recommendation_engine
     hpc /app/hpc
     data/processed /app/data/processed

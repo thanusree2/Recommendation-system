@@ -10,6 +10,7 @@ cd C:\Users\murar\Desktop\C-DAC_Project
 ## What runs where
 
 - **Backend:** FastAPI at `http://127.0.0.1:8000`
+- **Website:** Aarogya Marg at `http://127.0.0.1:8000/ui/`
 - **API docs:** Swagger at `/docs`
 - **Recommendation engine:** standalone Python package in `recommendation_engine/`
 - **Database:** SQLite by default; PostgreSQL optional
@@ -148,8 +149,31 @@ Different port:
 
 Open:
 
+- Website: `http://127.0.0.1:8000/ui/`
 - Swagger: `http://127.0.0.1:8000/docs`
 - Health: `http://127.0.0.1:8000/api/v1/health`
+
+The website is static HTML/CSS/JS in `frontend/`, served by FastAPI at `/ui/`.
+It uses the same origin as the API, so no separate Node server or CORS setup is
+needed for local use.
+
+### Website smoke check
+
+1. Open `http://127.0.0.1:8000/ui/`. The header should show **API online** and
+   the care board should fill with the directory and benchmark values.
+2. Click **Sign in**, switch to **Create account**, and register a demo user
+   (password at least 8 characters).
+3. Use a quick search such as **Blood pressure**. Matches are grouped into
+   places, doctors, videos, and reading. CUDA is shown as unavailable on a
+   CPU-only host.
+4. Add a hospital or doctor to the visit list, open **Visit list** in the header,
+   and try **Mark done** or **Remove**.
+5. Ask the care assistant a suggested prompt. The default mock provider works
+   offline and returns source chips. The visit list and chat are saved to the
+   signed-in account.
+
+The site is a demo navigator: it does not diagnose, book real appointments, or
+contact providers. Directory entries and booking URLs are synthetic.
 
 Stop it with `Ctrl+C`.
 
@@ -273,10 +297,11 @@ docker compose ps
 docker compose logs -f api
 ```
 
-Check health:
+Check health and the website:
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/api/v1/health
+Start-Process http://127.0.0.1:8000/ui/
 ```
 
 Stop:
@@ -337,6 +362,11 @@ apptainer exec --nv deploy/healthcare.sif \
   `host.docker.internal` from inside Docker.
 - Chat uses `mock_fallback`: the provider URL/key/model is wrong or the provider
   is down; check the backend log.
+- Website shows `API offline` or `/ui/` returns 404: start the API from the
+  project root with `.\run-api.ps1`; the `frontend/` folder must exist beside
+  `backend/`. In Docker, rebuild the image so `COPY frontend ./frontend` runs.
+- Old server process after pulling changes: stop it with `Ctrl+C` and start it
+  again so the `/ui/` static mount is registered.
 - `error parsing value for field "cors_origins"`: in `backend/.env` the origin
   list must be a JSON array, for example
   `CORS_ORIGINS=["http://localhost:5173","http://127.0.0.1:5173"]`.

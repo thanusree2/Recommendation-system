@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request
@@ -19,6 +20,7 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.router import api_router
 from app.core.config import get_settings
@@ -27,6 +29,7 @@ from app.core.logging import configure_logging, get_logger
 
 settings = get_settings()
 logger = get_logger(__name__)
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 
 OPENAPI_TAGS = [
     {
@@ -177,9 +180,12 @@ def create_app() -> FastAPI:
             "message": settings.app_name,
             "docs": "/docs",
             "api": settings.api_v1_prefix,
+            "ui": "/ui/",
         }
 
     app.include_router(api_router, prefix=settings.api_v1_prefix)
+    if FRONTEND_DIR.is_dir():
+        app.mount("/ui", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="ui")
     return app
 
 

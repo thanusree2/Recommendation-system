@@ -56,7 +56,7 @@ for the same inputs. Native backends require the built binary at
 | `test_chat.py` | 8 | Conversations, RAG replies, citations, source grouping |
 | `test_trackers.py` | 4 | Tracker + entry lifecycle, stats |
 | `test_appointments_history.py` | 6 | Appointments, unified timeline |
-| `test_security_hardening.py` | 21 | Token/hash/email edge cases, OpenAPI, CORS |
+| `test_security_hardening.py` | 21 | Token/hash/email edge cases, OpenAPI, CORS, `/ui/` static serving |
 | `test_resource_edges.py` | 19 | Pagination, wildcard escaping, inactive rows, engine edges |
 | `test_report_edges.py` | 9 | Traversal, OCR fallback/success, failure mapping, parser |
 | `test_safety_edges.py` | 40 | Every urgency rule, negation scope, escalation, specialty |
@@ -87,6 +87,8 @@ inside the fixture. Upload tests redirect `UPLOAD_DIR` to `tmp_path`.
 
 - Happy paths and auth failures (401), permissions (403), missing/foreign
   objects (404), and validation (422).
+- Root discovery and static website serving: `/ui/` returns the Aarogya Marg
+  HTML, and `app.js`, `styles.css`, and `favicon.svg` return 200.
 - Token tampering: wrong signature, expiry, wrong `type`, deleted/inactive user.
 - Password storage format, unsupported hashes, generic login errors, email case.
 - Catalog pagination, filters, literal `%`/`_`, inactive exclusion, bounded

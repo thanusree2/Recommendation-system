@@ -9,6 +9,8 @@ institutional reverse proxy; compute nodes must not be exposed directly.
 
 - FastAPI API + Swagger, JWT auth, PostgreSQL or SQLite, uploads, RAG chat,
   synthetic demo directory, and the CPU/CUDA recommendation engine.
+- The static **Aarogya Marg** website is served at `/ui/` from `frontend/`
+  (included in the Docker image and Apptainer definition).
 - `GET /api/v1/engine/performance` reads `data/processed/gpu_benchmark.csv`.
 - `POST /api/v1/engine/compare` runs the same ranking on CPU and CUDA and
   returns both timings plus top-k agreement. On a CPU-only host it returns
@@ -34,10 +36,11 @@ running first (`docker info` should succeed).
    docker compose ps
    ```
 
-3. Check the API:
+3. Check the API and website:
 
    ```powershell
    Invoke-RestMethod http://127.0.0.1:8000/api/v1/health
+   Start-Process http://127.0.0.1:8000/ui/
    Start-Process http://127.0.0.1:8000/docs
    ```
 
@@ -92,6 +95,7 @@ If Docker Desktop cannot start, run the same steps on a small Ubuntu VM instead.
 
    ```bash
    curl http://127.0.0.1:8000/api/v1/health
+   curl -I https://YOUR_DOMAIN/ui/
    curl https://YOUR_DOMAIN/api/v1/health
    ```
 
@@ -215,8 +219,8 @@ do not paste tokens into chat or source files.
 
 ## Not included yet
 
-There is no frontend in this repository; use Swagger or the REST API directly.
-A React frontend and end-to-end tests are still Phase 5-6 work. A real production
-launch also still needs a licensed content/provider source, monitoring, backups,
-and a privacy/security review.
+The frontend is a static vanilla HTML/CSS/JS demo, not a production React build.
+Browser end-to-end automation and load testing are still future work. A real
+production launch also still needs a licensed content/provider source,
+monitoring, backups, and a privacy/security review.
 

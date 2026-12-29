@@ -233,8 +233,16 @@ def test_root_and_openapi_contract(client: TestClient) -> None:
     root = client.get("/")
     assert root.status_code == 200
     assert root.json()["api"] == "/api/v1"
-    assert "ui" not in root.json()
-    assert client.get("/ui/").status_code == 404
+    assert root.json()["ui"] == "/ui/"
+
+    ui = client.get("/ui/")
+    assert ui.status_code == 200
+    assert "Aarogya Marg" in ui.text
+    assert "/ui/styles.css" in ui.text
+    assert "/ui/app.js" in ui.text
+    assert client.get("/ui/styles.css").status_code == 200
+    assert client.get("/ui/app.js").status_code == 200
+    assert client.get("/ui/favicon.svg").status_code == 200
 
     schema = client.get("/openapi.json")
     assert schema.status_code == 200

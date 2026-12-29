@@ -32,6 +32,7 @@ backend/
 ├── alembic/                    migrations
 └── alembic.ini
 recommendation_engine/          reusable engine (no FastAPI/DB imports)
+frontend/                       static Aarogya Marg website, mounted at /ui/
 ```
 
 ## Layers and rules
@@ -54,7 +55,9 @@ raised as `AppError` subclasses (`ValidationError`, `AuthenticationError`,
 
 1. `main.create_app()` registers CORS, the `AppError` handler, and a
    `RequestValidationError` handler that sanitises `inf`/`nan` so 422 responses
-   always serialise.
+   always serialise. It mounts `frontend/` with `StaticFiles(html=True)` at
+   `/ui`, after the API router, so `/ui/app.js` and `/ui/styles.css` are served
+   same-origin with the JSON API.
 2. `DbSession` dependency yields a SQLAlchemy session and closes it after the
    response.
 3. `CurrentUser` decodes the JWT, loads the user, and rejects missing/inactive
@@ -143,8 +146,9 @@ query_text
 - `POST /api/v1/engine/compare` runs NumPy and CUDA on the same payload for
   CPU/GPU comparison. `GET /api/v1/engine/performance` serves the measured
   HPC benchmark artifact; it never invents missing GPU rows.
-- Chat sources expose `resource_type`, `website`, and `booking_url` so API
-  clients can render suggestions, videos, and doctor resources. A configured
+- Chat sources expose `resource_type`, `website`, and `booking_url` so clients
+  such as the `/ui/` website can render suggestions, videos, and doctor
+  resources. A configured
   real LLM is instructed to cite only those resources.
 - Deployment uses `Dockerfile`, `docker-compose.yml` (PostgreSQL + API +
   optional Caddy TLS), and `hpc/slurm/api_apptainer.slurm`; see `deploy/README.md`.

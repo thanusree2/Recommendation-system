@@ -156,7 +156,9 @@ float64, CPU float32, and optional CUDA float32/float64 when PyTorch sees a GPU.
 It reports transfer time, compute time, top-k time, latency, and accuracy
 differences. No GPU numbers are claimed on this machine; see `hpc/README.md`
 and `hpc/RESULTS.md`. The web API exposes `POST /engine/compare` and
-`GET /engine/performance` for CPU-vs-GPU comparison clients.
+`GET /engine/performance` for CPU-vs-GPU comparison clients. The Aarogya Marg
+website at `/ui/` uses these values for its live care board and shows CUDA as
+unavailable when no measured GPU row exists.
 
 ## Current limitations
 

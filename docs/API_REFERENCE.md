@@ -3,7 +3,8 @@
 Base URL (local): `http://127.0.0.1:8000`
 
 All application endpoints live under `/api/v1`. Interactive docs are served at
-`/docs` (Swagger UI) and the schema at `/openapi.json`.
+`/docs` (Swagger UI) and the schema at `/openapi.json`. The static website is
+served at `/ui/`; the root endpoint lists it as `"ui": "/ui/"`.
 
 Start the server from the project root:
 
